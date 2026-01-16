@@ -183,15 +183,25 @@ Analyze exam profile
 
 L’outil génère un histogramme textuel représentant la **répartition des types de questions**.
 
-## Validation des questions (NEW)
+## 1 Validation des questions (NEW)
 Vérifie la qualité des questions avant export. Dans le menu, choisissez "Validate exam questions". Le programme détecte les erreurs critiques (texte vide, pas de réponses, format invalide) et affiche des warnings pour les bonnes pratiques (manque de feedback, trop peu d'options). Affiche un résumé avec le nombre d'erreurs et de warnings par question.
 
-## Randomisation des réponses (NEW)
+## 2 Randomisation des réponses (NEW)
 Lors de la simulation d'examen, les réponses des questions à choix multiples sont automatiquement mélangées dans un ordre aléatoire. Vous répondez par lettre (A, B, C...) et le programme convertit automatiquement en texte de réponse. Le système de notation compare le contenu (pas la position), donc l'ordre n'affecte pas le score. Évite la mémorisation de patterns et simule mieux les conditions d'examen réelles.
 
 
-## Export avec catégories (NEW)
+## 3 Export avec catégories (NEW)
 Préserve les catégories GIFT ($CATEGORY:) lors de l'import/export. Avant, les catégories disparaissaient à l'export, obligeant à réorganiser manuellement dans Moodle. Maintenant, l'arborescence complète est conservée (ex: $course$/top/Unit 10/Reading). Utile pour maintenir l'organisation pédagogique et faciliter l'import direct dans Moodle sans perte de structure.
+
+
+## 4 Contrôle de saisie Simulation (NEW)
+Lors de la simulation d'examen (Simulate exam), le programme contrôle strictement les entrées utilisateur pour éviter les erreurs de frappe. Si une question propose les choix A, B et C, saisir une lettre invalide (ex: "Z") ou laisser le champ vide affichera un message d'erreur et redemandera la réponse, assurant une expérience de test fluide.
+
+## 5 Sécurité de suppression (NEW)
+Une étape de confirmation a été ajoutée lors de la suppression d'une question. Le système demande désormais "Are you sure?" (Oui/Non) avant de retirer définitivement une question de l'examen. Cela permet d'éviter les suppressions accidentelles lors de la composition de l'examen.
+
+## 6 Validation stricte vCard (NEW)
+Le générateur de vCard inclut maintenant une validation automatique du format de l'adresse email. Lors de la saisie des informations de l'enseignant, le système bloque et signale une erreur si l'utilisateur tente d'entrer une adresse email invalide (ne respectant pas le format standard user@domain.com), garantissant ainsi la fiabilité des fichiers .vcf générés.
 
 ---
 
