@@ -2,11 +2,11 @@
 
 ### Structure des fichiers
 src/
-├── index.ts          # Point d'entrée, CLI, menu principal
-├── classes.ts        # Modèles de données (Question, Exam, Category)
-├── parser.ts         # Parsing des fichiers GIFT
-├── writer.ts         # Export GIFT
-├── vcard.ts          # Génération vCard (RFC 6350)
+- index.ts          # Point d'entrée, CLI, menu principal
+- classes.ts        # Modèles de données (Question, Exam, Category)
+- parser.ts         # Parsing des fichiers GIFT
+- writer.ts         # Export GIFT
+- vcard.ts          # Génération vCard (RFC 6350)
 ---
 
 ## Modèles de données
