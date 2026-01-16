@@ -4,7 +4,7 @@
 
 - [Guide Utilisateur](Guide-Utilisateur) - Comment utiliser le logiciel
 - [Guide Développeur](Guide-Développeur) - Architecture et maintenance du code
-
+- [**Plan de Test complet**](https://docs.google.com/document/d/1fTAkk_3WrVphQOQ0q9Ai2DcbRyU-kcJa/edit?usp=sharing&ouid=109909358849167051272&rtpof=true&sd=true)
 
 
 ## 1. INSTALLER NODE.JS ET NPM
