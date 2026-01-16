@@ -1,0 +1,212 @@
+# Guide Utilisateur - SRYEM GIFT Editor
+
+### Installation
+```bash
+git clone https://github.com/votre-repo/GL02_BALCKLIST_3
+cd GL02_BALCKLIST_3
+npm install
+```
+
+## Fonctionnalités
+##  MENU 1 — CHOIX DU MODE (ÉCRAN INITIAL)
+
+Après avoir lancé `npm start`, vous arrivez sur :
+
+```
+SRYEM Gift file editor
+
+Do you want to create a new Gift file or edit an existing one?
+❍ Edit an existing Gift file
+❍ Create a new Gift file
+❍ Export exam to GIFT file
+❍ Create teacher vCard
+❍ Exit
+```
+
+Sélectionner :
+
+```
+Edit an existing Gift file
+```
+
+Cela permet de charger un fichier depuis **SujetB_data/**.
+
+---
+
+##  MENU 2 — MENU COMPLET DES FONCTIONNALITÉS
+
+Une fois le fichier GIFT chargé, vous accédez au menu principal :
+
+```
+What do you want to do?
+
+❍ List all questions
+❍ Search questions
+❍ View question details
+❍ Simulate exam           
+❍ Show exam summary       
+❍ Analyze exam profile    
+❍ Edit a question
+❍ Add a new question
+❍ Delete a question
+❍ Export exam to GIFT file
+❍ Create teacher vCard
+❍ Exit
+```
+
+Depuis ce menu, vous pouvez :
+- consulter les questions  
+- rechercher par mot-clé  
+- afficher les détails  
+- ajouter / supprimer / éditer 
+- simuler une passation  
+- afficher le bilan   
+- analyser le profil du test  
+- exporter un examen en fichier GIFT   
+- générer une vCard 
+
+---
+
+#  Composition d’un examen à partir de la banque nationale SRYEM
+
+---
+
+##  1. Charger un premier fichier GIFT
+
+Depuis le menu initial :
+
+```
+Edit an existing Gift file
+```
+
+Sélectionnez un fichier de `SujetB_data/`.
+Ce premier fichier sert de **base** : ses questions remplissent initialement l’examen en cours.
+
+Utilisez ensuite `List all questions` pour visualiser le contenu actuel.
+
+---
+
+##  2. Ajouter des questions depuis la banque SRYEM
+
+Dans le menu principal :
+
+```
+Add a new question
+→ Select file & questions from SujetB_data
+```
+
+Vous pouvez alors :
+
+* parcourir les fichiers de la banque
+* afficher leurs questions
+* importer celles que vous souhaitez ajouter à votre examen
+
+Les doublons sont automatiquement détectés et **ignorés**.
+
+Vous pouvez répéter l’opération autant que nécessaire jusqu’à obtenir **15 à 20 questions**.
+
+---
+
+##  3. Vérifier la composition de votre examen
+
+À tout moment, utilisez :
+
+```
+List all questions
+```
+
+pour vérifier :
+
+* le nombre total de questions
+* leur type et leur ordre
+* l’absence de doublons
+
+C’est l’outil lui-même qui garantit la conformité avec la règle **15 ≤ nombre de questions ≤ 20** lors de l’export.
+
+---
+
+##  4. Exporter l’examen final
+
+Lorsque l’examen est complet :
+
+```
+Export exam to GIFT file
+```
+
+L’outil vérifie automatiquement les contraintes du SRYEM :
+
+* examen entre 15 et 20 questions
+* absence de doublons
+* format conforme Moodle
+
+Si tout est correct, un fichier `.gift` est généré (ex : `./my-exam.gift`).
+Ce fichier peut ensuite être chargé à nouveau, envoyé ou déployé sur un serveur Moodle.
+
+---
+
+## 5. Simuler la passation d’un examen 
+
+Pour vérifier ou tester l’examen :
+
+```
+Simulate exam
+```
+
+L’utilisateur répond de manière interactive à chaque question.
+Les réponses sont enregistrées uniquement pour la session courante.
+
+---
+
+##  6. Afficher le bilan de passation 
+
+Après une simulation :
+
+```
+Show exam summary
+```
+
+L’outil affiche :
+
+* les réponses correctes / incorrectes
+* le score global sur 20
+* la liste des questions notées et non notées
+
+---
+
+##  7. Analyser le profil de l’examen 
+
+Via :
+
+```
+Analyze exam profile
+```
+
+L’outil génère un histogramme textuel représentant la **répartition des types de questions**.
+
+## Validation des questions (NEW)
+Vérifie la qualité des questions avant export. Dans le menu, choisissez "Validate exam questions". Le programme détecte les erreurs critiques (texte vide, pas de réponses, format invalide) et affiche des warnings pour les bonnes pratiques (manque de feedback, trop peu d'options). Affiche un résumé avec le nombre d'erreurs et de warnings par question.
+
+## Randomisation des réponses (NEW)
+Lors de la simulation d'examen, les réponses des questions à choix multiples sont automatiquement mélangées dans un ordre aléatoire. Vous répondez par lettre (A, B, C...) et le programme convertit automatiquement en texte de réponse. Le système de notation compare le contenu (pas la position), donc l'ordre n'affecte pas le score. Évite la mémorisation de patterns et simule mieux les conditions d'examen réelles.
+
+
+## Export avec catégories (NEW)
+Préserve les catégories GIFT ($CATEGORY:) lors de l'import/export. Avant, les catégories disparaissaient à l'export, obligeant à réorganiser manuellement dans Moodle. Maintenant, l'arborescence complète est conservée (ex: $course$/top/Unit 10/Reading). Utile pour maintenir l'organisation pédagogique et faciliter l'import direct dans Moodle sans perte de structure.
+
+---
+
+###  Tests unitaires
+Les tests unitaires ont été réalisés avec **Jasmine**.  
+Ils sont situés dans le dossier `/spec` et couvrent les principales fonctionnalités :
+
+- parsing GIFT
+- gestion des doublons
+- validation des contraintes institutionnelles (15–20 questions)
+- export GIFT
+- analyse statistique du profil d’examen
+
+Les tests s’exécutent via :
+```
+npm run build
+npm test
+```
