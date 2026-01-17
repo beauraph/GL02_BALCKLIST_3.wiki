@@ -2,7 +2,7 @@
 
 ### Installation
 ```bash
-git clone https://github.com/votre-repo/GL02_BALCKLIST_3
+git clone https://github.com/beauraph/GL02_BALCKLIST_3.git
 cd GL02_BALCKLIST_3
 npm install
 ```
