@@ -45,7 +45,9 @@ What do you want to do?
 ❍ View question details
 ❍ Simulate exam           
 ❍ Show exam summary       
-❍ Analyze exam profile    
+❍ Analyze exam profile
+❍ Estimate Exam Duration
+❍ Export Answer Key    
 ❍ Edit a question
 ❍ Add a new question
 ❍ Delete a question
@@ -64,6 +66,8 @@ Depuis ce menu, vous pouvez :
 - analyser le profil du test  
 - exporter un examen en fichier GIFT   
 - générer une vCard 
+- estimer la durée de l'examen
+- exporter le corrigé
 
 ---
 
@@ -202,6 +206,22 @@ Une étape de confirmation a été ajoutée lors de la suppression d'une questio
 
 ## 6 Validation stricte vCard (NEW)
 Le générateur de vCard inclut maintenant une validation automatique du format de l'adresse email. Lors de la saisie des informations de l'enseignant, le système bloque et signale une erreur si l'utilisateur tente d'entrer une adresse email invalide (ne respectant pas le format standard user@domain.com), garantissant ainsi la fiabilité des fichiers .vcf générés.
+
+## 7 Recherche Avancée et Filtres (NEW)
+L'outil de recherche (Search questions) a été amélioré. Il propose désormais deux modes :
+
+Par mot-clé : Recherche textuelle dans les titres, les énoncés et même à l'intérieur des réponses/feedbacks.
+
+Par Type de question : Permet d'isoler rapidement toutes les questions d'un type spécifique (ex: afficher uniquement les QCM ou uniquement les Rédactions). Cela permet à l'enseignant de vérifier l'équilibre pédagogique de son sujet.
+
+## 8 Estimation de la durée de l'examen (NEW)
+Une nouvelle option Estimate Time calcule automatiquement le temps nécessaire pour qu'un élève complète l'examen. L'algorithme se base sur le type de chaque question (ex: QCM = 1.5 min, Essay = 15 min, Appariement = 3 min). Le résultat est affiché en heures/minutes, permettant au professeur de s'assurer que l'examen est faisable dans le créneau imparti.
+
+## 9 Export du Corrigé / Answer Key (NEW)
+L'option Export Answer Key génère un fichier texte séparé (ex: correction.txt) contenant la liste des questions accompagnées de leurs bonnes réponses.
+Pour les QCM/Vrai-Faux : La bonne réponse est indiquée clairement.
+Pour les Appariements : Les paires correctes sont listées.
+Ce fichier est indispensable pour faciliter la correction manuelle ou pour l'archivage administratif.
 
 ---
 
